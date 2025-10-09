@@ -2,67 +2,198 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Portfolio - Badr-eddine EL HADEQ</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portfolio - Badreddine ELHADEQ</title>
+
+  <!-- Font + Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
   <style>
     *{margin:0;padding:0;box-sizing:border-box;}
-    body{font-family:'Segoe UI',sans-serif;color:#fff;background:#0a192f;overflow-x:hidden;}
-    canvas#bg{position:fixed;top:0;left:0;width:100%;height:100%;z-index:-1;}
+    html,body{height:100%;}
+    body{
+      font-family:'Poppins',sans-serif;
+      color:#fff;
+      overflow-x:hidden;
+      scroll-behavior:smooth;
+      background: linear-gradient(270deg, #0f172a, #1e1b4b, #0f172a);
+      background-size: 600% 600%;
+      animation: bgCinematic 15s ease infinite;
+    }
+    @keyframes bgCinematic {
+      0% {background-position: 0% 50%;}
+      50% {background-position: 100% 50%;}
+      100% {background-position: 0% 50%;}
+    }
 
-    nav{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;
-      padding:15px 30px;background:rgba(10,25,47,0.9);z-index:10;}
-    nav h1{color:#64ffda;font-size:1.5em;}
-    nav ul{list-style:none;display:flex;gap:20px;}
-    nav ul li a{color:#fff;font-weight:bold;transition:.3s;}
+    /* NAVBAR */
+    nav{
+      position:fixed;top:0;left:0;right:0;
+      display:flex;justify-content:space-between;align-items:center;
+      padding:15px 40px;
+      background:rgba(10,25,47,0.7);
+      backdrop-filter:blur(15px);
+      z-index:10;
+    }
+    nav h1{
+      color:#64ffda;
+      font-size:1.8em;
+      font-weight:700;
+      letter-spacing:1px;
+      text-shadow:0 0 15px #64ffda;
+    }
+    nav ul{list-style:none;display:flex;gap:30px;}
+    nav ul li a{
+      color:#fff;text-decoration:none;font-weight:500;
+      position:relative;transition:.3s;
+    }
+    nav ul li a::after{
+      content:'';position:absolute;bottom:-5px;left:0;width:0;height:2px;background:#64ffda;transition:.3s;
+      box-shadow:0 0 8px #64ffda;
+    }
+    nav ul li a:hover::after{width:100%;}
     nav ul li a:hover{color:#64ffda;}
 
-    header{height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;
-      text-align:center;padding:20px;}
-    header h1{font-size:3em;animation:fadeInDown 2s;}
-    header h2{color:#64ffda;margin:10px 0;animation:fadeInUp 2s;}
-    .btn{margin-top:20px;padding:12px 25px;background:#64ffda;color:#0a192f;
-      border-radius:5px;font-weight:bold;transition:.3s;}
-    .btn:hover{background:#0a192f;color:#fff;border:1px solid #64ffda;}
+    /* HEADER */
+    header{
+      height:100vh;display:flex;flex-direction:column;
+      justify-content:center;align-items:center;text-align:center;
+      padding:20px;
+    }
+    header h1{
+      font-size:3.2em;
+      margin-bottom:10px;
+      text-shadow:0 0 25px #64ffda;
+    }
+    header h2{
+      color:#64ffda;
+      margin-bottom:20px;
+      font-size:1.3em;
+      text-shadow:0 0 10px #64ffda;
+    }
+    .typing{
+      border-right:2px solid #64ffda;
+      white-space:nowrap;
+      overflow:hidden;
+      width:0;
+      animation:typing 4s steps(40,end) forwards;
+    }
+    @keyframes typing{from{width:0;}to{width:100%;}}
+    .btn{
+      margin-top:20px;padding:12px 30px;
+      background:#64ffda;color:#0a192f;
+      border-radius:30px;font-weight:bold;
+      transition:.3s;text-decoration:none;
+      box-shadow:0 0 20px #64ffda;
+    }
+    .btn:hover{
+      background:transparent;
+      color:#fff;
+      border:2px solid #64ffda;
+      transform:scale(1.05);
+      box-shadow:0 0 30px #64ffda;
+    }
 
-    section{max-width:1100px;margin:80px auto;padding:20px;opacity:0;transform:translateY(50px);
-      transition:1s;}
+    /* SECTIONS */
+    section{
+      max-width:1100px;
+      margin:100px auto;
+      padding:20px;
+      opacity:0;
+      transform:translateY(50px);
+      transition:opacity 1s ease, transform 1s ease;
+    }
     section.visible{opacity:1;transform:translateY(0);}
-    section h2{text-align:center;font-size:2em;margin-bottom:20px;color:#64ffda;}
+    section h2{
+      text-align:center;
+      font-size:2.5em;
+      margin-bottom:30px;
+      color:#64ffda;
+      text-shadow:0 0 20px #64ffda;
+    }
 
-    .timeline{border-left:4px solid #64ffda;padding-left:20px;}
-    .timeline .item{margin-bottom:30px;position:relative;}
-    .timeline .item::before{content:'';position:absolute;left:-10px;top:5px;width:15px;height:15px;
-      background:#64ffda;border-radius:50%;}
+    /* EXPERIENCE CARDS */
+    .timeline-container{
+      display:flex;
+      flex-direction:column;
+      gap:50px;
+    }
+    .timeline-card{
+      background:rgba(17,34,64,0.6);
+      border:1px solid rgba(100,255,218,0.3);
+      border-radius:20px;
+      padding:25px;
+      box-shadow:0 0 20px rgba(100,255,218,0.1);
+      transition:transform .5s ease, box-shadow .5s ease;
+      transform-style: preserve-3d;
+    }
+    .timeline-card:hover{
+      transform:translateY(-10px) rotateX(5deg) rotateY(-5deg);
+      box-shadow:0 0 40px rgba(100,255,218,0.6);
+    }
+    .card-header{
+      display:flex;
+      align-items:center;
+      gap:20px;
+      margin-bottom:15px;
+    }
+    .card-header img{
+      width:80px;height:80px;border-radius:10px;object-fit:cover;
+      box-shadow:0 0 10px rgba(100,255,218,0.6);
+    }
+    .card-header h3{
+      color:#64ffda;font-size:1.3em;
+    }
+    .card-header .date{color:#aaa;font-size:0.9em;}
 
-    .img-text{display:flex;gap:20px;align-items:center;margin:40px 0;flex-wrap:wrap;}
-    .img-text img{width:40%;min-width:250px;border-radius:10px;box-shadow:0 0 15px rgba(0,0,0,0.5);}
-    .img-text div{flex:1;}
+    .timeline-card p{margin:5px 0;}
+    .timeline-card ul{list-style:none;padding-left:0;margin-top:10px;}
+    .timeline-card li{margin:5px 0;padding-left:15px;position:relative;}
+    .timeline-card li::before{
+      content:"▹";
+      color:#64ffda;
+      position:absolute;
+      left:0;
+    }
+    .timeline-card .result{
+      margin-top:10px;
+      color:#64ffda;
+      font-weight:500;
+    }
 
-    .accordion h3{background:#64ffda;padding:10px;cursor:pointer;border-radius:5px;color:#0a192f;}
-    .panel{display:none;background:#112240;padding:15px;margin-top:5px;border-left:3px solid #64ffda;}
+    /* SKILLS */
+    .skills{
+      display:flex;flex-wrap:wrap;justify-content:center;gap:15px;
+    }
+    .skill{
+      background:rgba(17,34,64,0.7);
+      padding:15px 25px;
+      border-radius:30px;
+      font-weight:bold;
+      transition:.3s;
+      border:1px solid rgba(100,255,218,0.3);
+    }
+    .skill:hover{
+      background:#64ffda;color:#0a192f;
+      transform:scale(1.1);
+      box-shadow:0 0 20px #64ffda;
+      cursor:default;
+    }
 
-    .landing{text-align:center;margin-top:40px;}
-    .landing img{width:300px;border-radius:10px;margin:20px 0;box-shadow:0 0 15px rgba(0,0,0,0.5);}
-
-    .skills{display:flex;flex-wrap:wrap;justify-content:center;gap:15px;}
-    .skill{background:#112240;padding:15px 25px;border-radius:30px;font-weight:bold;transition:.3s;}
-    .skill:hover{background:#64ffda;color:#0a192f;transform:scale(1.1);}
-
+    /* CONTACT */
     .contact{text-align:center;}
     .contact a{margin:10px;display:inline-block;}
 
-    footer{text-align:center;padding:20px;background:#112240;margin-top:50px;}
+    footer{text-align:center;padding:20px;background:rgba(17,34,64,0.6);margin-top:50px;font-size:0.9em;color:#bbb;}
 
-    @keyframes fadeInDown{from{opacity:0;transform:translateY(-50px);}to{opacity:1;transform:translateY(0);}}
-    @keyframes fadeInUp{from{opacity:0;transform:translateY(50px);}to{opacity:1;transform:translateY(0);}}
+    @keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
   </style>
 </head>
 <body>
 
-  <canvas id="bg"></canvas>
-
   <nav>
-    <h1>Portfolio</h1>
+    <h1><i class="fa-solid fa-code"></i> Portfolio</h1>
     <ul>
       <li><a href="#bio">Bio</a></li>
       <li><a href="#experiences">Expériences</a></li>
@@ -72,64 +203,122 @@
   </nav>
 
   <header>
-    <h1>Badr-eddine EL HADEQ</h1>
+    <h1 class="typing">Badreddine ELHADEQ</h1>
     <h2>Master 2 Informatique | Développeur Fullstack</h2>
-    <a href="cv_badreddine_elhadeq.pdf" class="btn" target="_blank">📄 Télécharger mon CV</a>
+    <a href="cv_badreddine_elhadeq.pdf" class="btn" target="_blank">
+      <i class="fa-solid fa-file-pdf"></i> Télécharger mon CV
+    </a>
   </header>
 
-  <section id="bio">
-    <h2>Biographie</h2>
-    <p>
-      Étudiant en Master 2 Informatique à l’Université de Bretagne Occidentale,
-      passionné par la création d’applications modernes et efficaces. 
-      Mes projets m’ont permis de développer des compétences techniques (Java, PHP, JS, SQL, Docker, Spring Boot, Vue.js)
-      et humaines : travail en équipe, adaptabilité, créativité.
-    </p>
-  </section>
+  <!-- BIO -->
+  
+<section id="bio">
+  <h2>Biographie</h2>
+  <p style="text-align:justify;max-width:900px;margin:auto;font-size:1.05em;line-height:1.7;">
+    Passionné par l’informatique et les technologies émergentes, je poursuis actuellement un Master 2 en Informatique à l’Université de Bretagne Occidentale. 
+    Mon objectif est de concevoir des solutions numériques performantes, intuitives et adaptées aux besoins réels des utilisateurs.
+    <br><br>
+    Mon parcours académique a débuté avec un <strong>baccalauréat scientifique</strong>, qui m’a permis de développer une solide base en logique, mathématiques et raisonnement analytique. 
+    J’ai ensuite poursuivi mes études par une <strong>licence en Informatique Fondamentale</strong>, où j’ai approfondi mes connaissances en algorithmique, programmation orientée objet, bases de données et architecture logicielle.
+    <br><br>
+    Au fil de mes projets, j’ai développé une expertise en développement fullstack (Java, PHP, Spring Boot, Vue.js, Docker, SQL/NoSQL), 
+    ainsi qu’une solide culture en gestion de projet, UX/UI et intégration d’outils modernes.
+    <br><br>
+    Ce qui me distingue : une forte capacité d’adaptation, une approche orientée résultats, et une vraie passion pour la création d’outils qui ont un impact concret — 
+    que ce soit pour un cabinet d’avocats, un grand festival ou des projets personnels.
+  </p>
+</section>
 
+
+  <!-- EXPERIENCES -->
   <section id="experiences">
     <h2>Expériences</h2>
+    <div class="timeline-container">
 
-    <!-- Expérience 1 -->
-    <div class="timeline">
-      <div class="item">
-        <h3>Stage Cabinet d’avocats (Brest, 2024)</h3>
-        <p><strong>Défi :</strong> Moderniser le site internet.</p>
-        <p><strong>Actions :</strong> Développement PHP/HTML/CSS, espace admin, SEO.</p>
-        <p><strong>Résultat :</strong> Site moderne et mieux référencé.</p>
+      <!-- Stage Cabinet d’avocats -->
+      <div class="timeline-card">
+        <div class="card-header">
+          <img src="images/cabinet.png" alt="Cabinet avocat">
+          <div>
+            <h3><i class="fa-solid fa-briefcase"></i> Stage – Cabinet d’avocats</h3>
+            <p class="date">📍 Brest — Mars à Juin 2024</p>
+          </div>
+        </div>
+        <p><strong>Contexte :</strong> Le cabinet souhaitait renforcer sa visibilité en ligne et simplifier la gestion interne des contenus juridiques.</p>
+        <p><strong>Objectif :</strong> Moderniser l’image numérique et automatiser certaines tâches manuelles.</p>
+        <p><strong>Technologies :</strong> PHP, HTML5, CSS3, JavaScript, MySQL, SEO.</p>
+        <ul>
+          <li>Refonte complète du site internet avec une structure responsive et ergonomique.</li>
+          <li>Mise en place d’un back-office sécurisé pour publier des actualités juridiques.</li>
+          <li>Optimisation du référencement naturel (SEO) pour attirer de nouveaux clients.</li>
+          <li>Collaboration avec l’équipe juridique pour adapter le contenu au web.</li>
+        </ul>
+        <p class="result">🚀 Résultat : +65 % de trafic en 2 mois, meilleure expérience utilisateur et gain de temps sur la gestion interne.</p>
       </div>
-    </div>
 
-    <!-- Expérience 2 -->
-    <div class="img-text">
-      <img src="festival.jpg" alt="FLIP Festival">
-      <div>
-        <h3>Stage FLIP (Parthenay, 2025)</h3>
-        <p><strong>Défi :</strong> Digitaliser l’inventaire du festival.</p>
-        <p><strong>Actions :</strong> Module Odoo 18, logiciel PHP, export PDF.</p>
-        <p><strong>Résultat :</strong> Gestion centralisée et simplifiée.</p>
+      <!-- Stage FLIP -->
+      <div class="timeline-card">
+        <div class="card-header">
+          <img src="images/flip.png" alt="FLIP Festival">
+          <div>
+            <h3><i class="fa-solid fa-laptop-code"></i> Stage – FLIP (Festival Ludique International de Parthenay)</h3>
+            <p class="date">📍 Parthenay — Juin à Août 2025</p>
+          </div>
+        </div>
+        <p><strong>Contexte :</strong> Le festival accueille plus de 150 000 visiteurs et des milliers de jeux à gérer en logistique.</p>
+        <p><strong>Objectif :</strong> Créer une solution numérique centralisée pour suivre, inventorier et facturer le matériel.</p>
+        <p><strong>Technologies :</strong> Odoo 18 (Python/XML/PostgreSQL), PHP, PDF, QR Code, Git.</p>
+        <ul>
+          <li>Développement d’un module Odoo personnalisé pour la gestion en temps réel des stocks.</li>
+          <li>Création d’un outil PHP pour la facturation et la génération automatique de PDF avec QR codes.</li>
+          <li>Mise en place d’un tableau de bord visuel pour les équipes terrain.</li>
+          <li>Formation et accompagnement des équipes logistiques.</li>
+        </ul>
+        <p class="result">⚡ Résultat : réduction de 60 % du temps de gestion, traçabilité complète du matériel, fiabilité accrue durant l’événement.</p>
       </div>
-    </div>
 
-    <!-- Expérience 3 -->
-    <div class="accordion">
-      <h3 onclick="toggleAccordion(this)">Projet universitaire – Gestion des effectifs étudiants (2025) ⬇️</h3>
-      <div class="panel">
-        <p><strong>Défi :</strong> Construire une app microservices.</p>
-        <p><strong>Actions :</strong> API REST, Spring Boot, MongoDB, Vue.js.</p>
-        <p><strong>Résultat :</strong> Application académique complète.</p>
+      <!-- Projet universitaire -->
+      <div class="timeline-card">
+        <div class="card-header">
+          <img src="images/universite.gif" alt="Université">
+          <div>
+            <h3><i class="fa-solid fa-school"></i> Projet universitaire – Gestion des effectifs étudiants</h3>
+            <p class="date">📍 Brest — 2025</p>
+          </div>
+        </div>
+        <p><strong>Objectif :</strong> Concevoir une application de gestion académique modulaire pour les départements universitaires.</p>
+        <p><strong>Technologies :</strong> Spring Boot, MongoDB, Vue.js, REST API, Docker.</p>
+        <ul>
+          <li>Conception de microservices pour la gestion des étudiants, notes et absences.</li>
+          <li>Développement d’une interface Vue.js fluide et réactive.</li>
+          <li>Déploiement de l’application en local via Docker.</li>
+        </ul>
+        <p class="result">🎓 Projet noté A — présenté devant un jury universitaire et utilisé en démonstration pédagogique.</p>
       </div>
-    </div>
 
-    <!-- Expérience 4 -->
-    <div class="landing">
-      <h3>Projet Personnel – Application Pizza 🍕</h3>
-      <p>Application moderne de commande en ligne (React, Node.js, Spring Boot).</p>
-      <img src="pizza-app.jpg" alt="Pizza App">
-      <a href="https://github.com/Badr-eddinel/pizza-app" target="_blank" class="btn">🔗 Voir le projet</a>
+      <!-- Projet personnel Pizza -->
+      <div class="timeline-card">
+        <div class="card-header">
+          <img src="images/pizza.jpg" alt="Pizza App">
+          <div>
+            <h3><i class="fa-solid fa-pizza-slice"></i> Projet personnel – Pizza App</h3>
+            <p class="date">📍 Personnel — 2025</p>
+          </div>
+        </div>
+        <p><strong>Objectif :</strong> Créer une plateforme complète de commande en ligne avec gestion produits, panier et paiement simulé.</p>
+        <p><strong>Technologies :</strong> React.js, Node.js, Spring Boot, JWT, MongoDB.</p>
+        <ul>
+          <li>Conception d’une architecture back-end sécurisée.</li>
+          <li>Création d’un front-end interactif avec React et animations UI/UX.</li>
+          <li>Intégration d’un système d’authentification par JWT.</li>
+        </ul>
+        
+      </div>
+
     </div>
   </section>
 
+  <!-- SKILLS -->
   <section id="skills">
     <h2>Compétences</h2>
     <div class="skills">
@@ -141,15 +330,19 @@
       <div class="skill">Docker</div>
       <div class="skill">MySQL</div>
       <div class="skill">MongoDB</div>
+      <div class="skill">Odoo</div>
+      <div class="skill">Git/GitHub</div>
+      <div class="skill">QR Code & PDF Tools</div>
     </div>
   </section>
 
+  <!-- CONTACT -->
   <section id="contact">
     <h2>Contact</h2>
     <div class="contact">
-      <a href="mailto:badreddineelhadeq@gmail.com" class="btn">📧 Email</a>
-      <a href="https://www.linkedin.com/in/badr-eddine-el" target="_blank" class="btn">🔗 LinkedIn</a>
-      <a href="https://github.com/Badr-eddinel" target="_blank" class="btn">💻 GitHub</a>
+      <a href="mailto:badreddineelhadeq@gmail.com" class="btn"><i class="fa-solid fa-envelope"></i> Email</a>
+      <a href="https://www.linkedin.com/in/badr-eddine-el" target="_blank" class="btn"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
+      <a href="https://github.com/Badr-eddinel" target="_blank" class="btn"><i class="fa-brands fa-github"></i> GitHub</a>
     </div>
   </section>
 
@@ -158,20 +351,8 @@
   </footer>
 
   <script>
-    // Effet accordéon
-    function toggleAccordion(el){
-      const panel=el.nextElementSibling;
-      if(panel.style.display==="block"){
-        panel.style.display="none";
-        el.textContent=el.textContent.replace("⬆️","⬇️");
-      } else {
-        panel.style.display="block";
-        el.textContent=el.textContent.replace("⬇️","⬆️");
-      }
-    }
-
-    // Apparition au scroll
-    const sections=document.querySelectorAll("section");
+    // Scroll reveal
+    const sections=document.querySelectorAll("section, .timeline-card");
     window.addEventListener("scroll",()=>{
       const trigger=window.innerHeight*0.85;
       sections.forEach(sec=>{
@@ -179,47 +360,6 @@
         if(top<trigger){sec.classList.add("visible");}
       });
     });
-
-    // Fond animé type particules
-    const canvas=document.getElementById("bg"),ctx=canvas.getContext("2d");
-    canvas.width=window.innerWidth;canvas.height=window.innerHeight;
-    let particles=[];
-    for(let i=0;i<100;i++){
-      particles.push({
-        x:Math.random()*canvas.width,
-        y:Math.random()*canvas.height,
-        vx:(Math.random()-0.5)*0.5,
-        vy:(Math.random()-0.5)*0.5
-      });
-    }
-    function draw(){
-      ctx.clearRect(0,0,canvas.width,canvas.height);
-      ctx.fillStyle="#64ffda";
-      particles.forEach(p=>{
-        p.x+=p.vx;p.y+=p.vy;
-        if(p.x<0||p.x>canvas.width)p.vx*=-1;
-        if(p.y<0||p.y>canvas.height)p.vy*=-1;
-        ctx.beginPath();ctx.arc(p.x,p.y,2,0,Math.PI*2);ctx.fill();
-      });
-      // Lignes entre particules proches
-      for(let i=0;i<particles.length;i++){
-        for(let j=i+1;j<particles.length;j++){
-          let dx=particles[i].x-particles[j].x;
-          let dy=particles[i].y-particles[j].y;
-          let dist=Math.sqrt(dx*dx+dy*dy);
-          if(dist<100){
-            ctx.strokeStyle="rgba(100,255,218,"+(1-dist/100)+")";
-            ctx.beginPath();
-            ctx.moveTo(particles[i].x,particles[i].y);
-            ctx.lineTo(particles[j].x,particles[j].y);
-            ctx.stroke();
-          }
-        }
-      }
-      requestAnimationFrame(draw);
-    }
-    draw();
-    window.addEventListener("resize",()=>{canvas.width=window.innerWidth;canvas.height=window.innerHeight;});
   </script>
 </body>
 </html>
